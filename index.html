@@ -1,0 +1,46 @@
+<html lang="en">
+    <head>
+        <title>Clock</title>
+    </head>
+    <style>
+        #clock{
+            font-size: 50px;
+            text-align:center;
+            color:blue;
+            padding: 20px;
+            background-color: beige;
+            border-radius: 50px;
+            display:flex;
+            justify-content: center;
+        }
+    </style>
+    <body>
+        <h1 id="clock"></h1>
+        <script>
+            function myclock(){
+                let now=new Date();
+                let h = now.getHours();
+                let m = now.getMinutes();
+                let s = now.getSeconds();
+                let mer= "AM";
+                if(h>12){
+                    h=h-12;
+                }
+                if(h>=12){
+                    mer="PM";
+                }
+                if(h<10){
+                    h="0"+h;
+                }
+                if(m<10){
+                    m="0"+m;
+                }
+                if(s<10){
+                    s="0"+s;
+                }
+                document.getElementById("clock").innerHTML=h+":"+m+":"+s+":"+mer;
+            }
+            setInterval(myclock,1000);
+        </script>
+    </body>
+</html>
